@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using PedidoSync.Domain.Comun;
 
-namespace PedidoSync.Domain.Comun
+namespace PedidoSync.Domain.Produtos
 {
     public sealed class Produto
     {
@@ -20,6 +20,21 @@ namespace PedidoSync.Domain.Comun
             Nome = null!;
 
         }
+
+        public Produto(string sku, string nome, decimal preco, int quantidadeInicial)
+        {
+            if (string.IsNullOrWhiteSpace(sku)) throw new DomainException("SKU é obrigatório.");
+            if (string.IsNullOrWhiteSpace(nome)) throw new DomainException("Nome é obrigatório.");
+            if (preco <= 0) throw new DomainException("Preço deve ser maior que zero.");
+            if (quantidadeInicial < 0) throw new DomainException("Estoque inicial não pode ser negativo.");
+
+            Id = Guid.NewGuid();
+            Sku = sku.Trim().ToUpperInvariant();
+            Nome = nome.Trim();
+            Preco = preco;
+            QuantidadeEmEstoque = quantidadeInicial;
+        }
+
 
         public void BaixarEstoque(int quantidade)
         {
