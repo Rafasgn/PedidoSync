@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PedidoSync.Api/PedidoSync.Api.csproj" />
+    <Project Path="src/PedidoSync.Application/PedidoSync.Application.csproj" />
+    <Project Path="src/PedidoSync.Domain/PedidoSync.Domain.csproj" />
+    <Project Path="src/PedidoSync.Infrastructure/PedidoSync.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PedidoSync.Domain.Tests/PedidoSync.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
